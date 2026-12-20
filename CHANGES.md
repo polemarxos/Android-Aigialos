@@ -1,5 +1,8 @@
 # Changes
 
+## 1.2.0
+- The app updates itself at every start: if there is a newer version it is downloaded at once and Android's install screen opens
+
 ## 1.1.0
 - The beach list updates itself: every week it is compared with the Blue Flag register and new or withdrawn beaches reach the app within a day, without a new version
 - Settings → About shows how many beaches the list has and when it was updated

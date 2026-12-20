@@ -64,6 +64,7 @@ class MainActivity : AppCompatActivity(), Actions {
                 AppScreen(tab, { tab = it; selected = null }, data, settings, status, this, now, selected, focus, whenGo, { whenGo = it })
             }
         }
+        if (savedInstanceState == null) updateAtStart()
         if (Locator.hasPermission(this)) findLocation()
         else locationLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
         lifecycleScope.launch {
@@ -93,7 +94,28 @@ class MainActivity : AppCompatActivity(), Actions {
             val changed = Repo.syncBeaches()
             Repo.refreshWeather(force = changed)
         }
-        autoCheckUpdate()
+        // The start of the app already checked; later returns to the app check at most once an hour.
+        if (startChecked) autoCheckUpdate() else startChecked = true
+    }
+
+    private var startChecked = false
+
+    /**
+     * Every start: look for a newer version and, if there is one, download it straight away and open
+     * Android's install screen (Android always asks for that one tap). Without permission to install,
+     * the update window explains it instead.
+     */
+    private fun updateAtStart() {
+        lifecycleScope.launch {
+            val result = runCatching { Updater.check() }
+            result.onFailure { DebugLog.add("update at start failed: ${it.message ?: it.javaClass.simpleName}") }
+            if (result.isFailure) return@launch
+            Prefs.putLong("lastUpdateCheck", System.currentTimeMillis())
+            val release = result.getOrNull()
+            DebugLog.add("update at start: ${release?.let { "new version ${it.version}, downloading" } ?: "up to date"}")
+            if (release == null) return@launch
+            if (Updater.canInstall(this@MainActivity)) downloadUpdate(release) else UpdateUi.state = UpdateState.Available(release)
+        }
     }
 
     private fun findLocation() {
