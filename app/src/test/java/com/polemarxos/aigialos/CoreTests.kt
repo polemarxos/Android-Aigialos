@@ -113,6 +113,18 @@ class CoreTests {
         assertTrue(beaches.any { it.el == "Βουλιαγμένη" })
     }
 
+    @Test fun downloadedListChecks() {
+        val text = File("../data/beaches.json").readText()
+        val l = Repo.parseList(text)
+        assertTrue(Repo.valid(l))
+        assertEquals(l, Repo.parseList(File("src/main/assets/beaches.json").readText()))
+        assertTrue(l.updated.isNotEmpty())
+        assertFalse(Repo.valid(l.copy(beaches = l.beaches.take(100))))
+        assertFalse(Repo.valid(l.copy(updated = "")))
+        assertFalse(Repo.valid(l.copy(beaches = l.beaches + l.beaches.first())))
+        assertFalse(Repo.valid(l.copy(beaches = l.beaches.drop(1) + l.beaches.first().copy(lat = 48.0))))
+    }
+
     @Test fun searchIgnoresAccents() {
         assertEquals("χανια", fold("Χανιά"))
         assertTrue(fold("Αγ. Ισίδωρος").contains(fold("ισιδωρος")))

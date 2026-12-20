@@ -70,7 +70,7 @@
     <string name="sky_rain">Rain</string>
     <string name="sky_snow">Snow</string>
     <string name="sky_storm">Thunderstorm</string>
-    <string name="data_credit">Beaches: Blue Flag (FEE / EEPF) 2026. Wind and sea: Open-Meteo.</string>
+    <string name="data_credit">Beaches: Blue Flag (FEE / EEPF). Wind and sea: Open-Meteo.</string>
     <string name="language">Language</string>
     <string name="lang_system">Phone language</string>
     <string name="theme">Theme</string>
@@ -80,8 +80,8 @@
     <string name="dynamic_color">Material You colours</string>
     <string name="about">About</string>
     <string name="version">Version %s</string>
-    <string name="about_text">Shows the 616 Greek Blue Flag beaches on a map with the wind in Beaufort right now and in the next hours, and suggests where to go: little wind, low waves, good weather, not too far.</string>
-    <string name="sources_text">Beach list: Blue Flag programme (FEE, national operator EEPF), 2026 awards. Wind, gusts, temperature: Open-Meteo forecast. Waves and sea temperature: Open-Meteo marine. Map: © OpenStreetMap contributors.</string>
+    <string name="about_text">Shows the Greek Blue Flag beaches on a map with the wind in Beaufort right now and in the next hours, and suggests where to go: little wind, low waves, good weather, not too far.</string>
+    <string name="sources_text">Beach list: Blue Flag programme (FEE, national operator EEPF), current awards. Wind, gusts, temperature: Open-Meteo forecast. Waves and sea temperature: Open-Meteo marine. Map: © OpenStreetMap contributors.</string>
     <string name="check_updates">Check for updates</string>
     <string name="debug_log">Debug log</string>
     <string name="copy">Copy</string>
@@ -95,6 +95,7 @@
     <string name="later">Later</string>
     <string name="close">Close</string>
     <string name="back">Back</string>
+    <string name="list_info">Beach list: %1$d beaches, updated %2$s. It updates itself from the Blue Flag register.</string>
     <plurals name="beaches">
         <item quantity="one">%d beach</item>
         <item quantity="other">%d beaches</item>

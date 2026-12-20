@@ -88,7 +88,11 @@ class MainActivity : AppCompatActivity(), Actions {
             language = AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore('-'),
             version = BuildConfig.VERSION_NAME,
         )
-        lifecycleScope.launch { Repo.refreshWeather() }
+        lifecycleScope.launch {
+            // New beaches need their weather points, so a changed list loads the weather again.
+            val changed = Repo.syncBeaches()
+            Repo.refreshWeather(force = changed)
+        }
         autoCheckUpdate()
     }
 

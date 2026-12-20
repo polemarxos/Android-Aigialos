@@ -88,7 +88,7 @@ fun AppScreen(
                 Tab.SUGGEST -> SuggestScreen(data, settings, actions, now, whenGo, onWhen)
                 Tab.MAP -> MapScreen(data, actions, now, focus)
                 Tab.LIST -> ListScreen(data, settings, actions, now)
-                Tab.SETTINGS -> SettingsScreen(settings, status, actions)
+                Tab.SETTINGS -> SettingsScreen(settings, status, actions, data)
             }
         }
     }

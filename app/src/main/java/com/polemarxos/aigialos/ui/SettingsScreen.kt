@@ -37,7 +37,7 @@ import com.polemarxos.aigialos.data.Settings
 import com.polemarxos.aigialos.data.ThemeMode
 
 @Composable
-fun SettingsScreen(settings: Settings, status: Status, actions: Actions) {
+fun SettingsScreen(settings: Settings, status: Status, actions: Actions, data: com.polemarxos.aigialos.data.AppData = com.polemarxos.aigialos.data.AppData()) {
     var showLog by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.tab_settings), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -57,6 +57,10 @@ fun SettingsScreen(settings: Settings, status: Status, actions: Actions) {
         Section(stringResource(R.string.about)) {
             Text(stringResource(R.string.version, status.version), style = MaterialTheme.typography.bodyMedium)
             Text(stringResource(R.string.about_text), style = MaterialTheme.typography.bodySmall)
+            if (data.listUpdated.isNotEmpty()) Text(
+                stringResource(R.string.list_info, data.beaches.size, data.listUpdated.split('-').reversed().joinToString("/")),
+                style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold,
+            )
             Text(stringResource(R.string.sources_text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row {
                 TextButton(onClick = actions::checkUpdates) { Text(stringResource(R.string.check_updates)) }

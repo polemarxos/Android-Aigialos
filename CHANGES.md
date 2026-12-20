@@ -1,5 +1,9 @@
 # Changes
 
+## 1.1.0
+- The beach list updates itself: every week it is compared with the Blue Flag register and new or withdrawn beaches reach the app within a day, without a new version
+- Settings → About shows how many beaches the list has and when it was updated
+
 ## 1.0.0
 - First version: all 616 Greek Blue Flag beaches of 2026 on a map, each with its wind in Beaufort right now
 - Suggestion tab: the best beach for now, in 3 hours or tomorrow (little wind, low waves, no rain, not too far) and other good choices, within the distance you pick

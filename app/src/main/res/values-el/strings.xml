@@ -70,7 +70,7 @@
     <string name="sky_rain">Βροχή</string>
     <string name="sky_snow">Χιόνι</string>
     <string name="sky_storm">Καταιγίδα</string>
-    <string name="data_credit">Παραλίες: Γαλάζια Σημαία (FEE / ΕΕΠΦ) 2026. Άνεμος και θάλασσα: Open-Meteo.</string>
+    <string name="data_credit">Παραλίες: Γαλάζια Σημαία (FEE / ΕΕΠΦ). Άνεμος και θάλασσα: Open-Meteo.</string>
     <string name="language">Γλώσσα</string>
     <string name="lang_system">Γλώσσα κινητού</string>
     <string name="theme">Θέμα</string>
@@ -80,8 +80,8 @@
     <string name="dynamic_color">Χρώματα Material You</string>
     <string name="about">Σχετικά</string>
     <string name="version">Έκδοση %s</string>
-    <string name="about_text">Δείχνει τις 616 ελληνικές παραλίες με Γαλάζια Σημαία στον χάρτη με τα μποφόρ τώρα και τις επόμενες ώρες, και προτείνει πού να πας: λίγος αέρας, χαμηλό κύμα, καλός καιρός, όχι πολύ μακριά.</string>
-    <string name="sources_text">Λίστα παραλιών: πρόγραμμα Γαλάζια Σημαία (FEE, εθνικός φορέας ΕΕΠΦ), βραβεύσεις 2026. Άνεμος, ριπές, θερμοκρασία: πρόγνωση Open-Meteo. Κύμα και θερμοκρασία θάλασσας: Open-Meteo Marine. Χάρτης: © OpenStreetMap.</string>
+    <string name="about_text">Δείχνει τις ελληνικές παραλίες με Γαλάζια Σημαία στον χάρτη με τα μποφόρ τώρα και τις επόμενες ώρες, και προτείνει πού να πας: λίγος αέρας, χαμηλό κύμα, καλός καιρός, όχι πολύ μακριά.</string>
+    <string name="sources_text">Λίστα παραλιών: πρόγραμμα Γαλάζια Σημαία (FEE, εθνικός φορέας ΕΕΠΦ), τρέχουσες βραβεύσεις. Άνεμος, ριπές, θερμοκρασία: πρόγνωση Open-Meteo. Κύμα και θερμοκρασία θάλασσας: Open-Meteo Marine. Χάρτης: © OpenStreetMap.</string>
     <string name="check_updates">Έλεγχος για ενημέρωση</string>
     <string name="debug_log">Debug log</string>
     <string name="copy">Αντιγραφή</string>
@@ -95,6 +95,7 @@
     <string name="later">Αργότερα</string>
     <string name="close">Κλείσιμο</string>
     <string name="back">Πίσω</string>
+    <string name="list_info">Λίστα παραλιών: %1$d παραλίες, ενημέρωση %2$s. Ενημερώνεται μόνη της από το μητρώο της Γαλάζιας Σημαίας.</string>
     <plurals name="beaches">
         <item quantity="one">%d παραλία</item>
         <item quantity="other">%d παραλίες</item>

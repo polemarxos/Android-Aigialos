@@ -68,7 +68,7 @@ object Demo {
 
     val weather: Map<String, Forecast> = Weather.points(beaches).associate { it.key to forecast(it.key, it.lat, it.lon) }
 
-    val data = AppData(beaches, weather, now - 14 * 60_000L, loc = me, locState = LocState.OK)
+    val data = AppData(beaches, weather, now - 14 * 60_000L, loc = me, locState = LocState.OK, listUpdated = "2026-12-20")
     val noLocation = data.copy(loc = null, locState = LocState.NO_PERMISSION)
     val empty = AppData(beaches, loc = null, locState = LocState.NO_PERMISSION, error = "HTTP 429 Daily API request limit exceeded")
 
