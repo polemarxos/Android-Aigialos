@@ -57,23 +57,29 @@ class MainActivity : AppCompatActivity(), Actions {
         savedInstanceState?.getString("tab")?.let { t -> runCatching { tab = Tab.valueOf(t) } }
         savedInstanceState?.getString("beach")?.let { id -> selected = Repo.data.value.beaches.firstOrNull { it.id == id } }
 
+        // Last version: the beaches now live in Φάρος. Only the "moved to Faros" page; no update check,
+        // no location, no weather, nothing that needs the Aigialos repository (it will be deleted).
         setContent {
-            val data by Repo.data.collectAsState()
             val settings by Prefs.settings.collectAsState()
             AigialosTheme(settings.theme, settings.dynamicColor) {
-                AppScreen(tab, { tab = it; selected = null }, data, settings, status, this, now, selected, focus, whenGo, { whenGo = it })
+                com.polemarxos.aigialos.ui.RetiredScreen(installed(FAROS), retired)
             }
         }
-        if (savedInstanceState == null) updateAtStart()
-        if (Locator.hasPermission(this)) findLocation()
-        else locationLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-        lifecycleScope.launch {
-            while (true) {
-                delay(60_000)
-                now = System.currentTimeMillis()
-                Repo.refreshWeather()
-            }
-        }
+    }
+
+    private fun installed(pkg: String) = packageManager.getLaunchIntentForPackage(pkg) != null
+
+    private val retired = object : com.polemarxos.aigialos.ui.RetiredActions {
+        // Faros' page on the apps site (Greek or English), with its download and screenshots.
+        override fun getFaros() { openSafely(Intent(Intent.ACTION_VIEW, Uri.parse(if (resources.configuration.locales[0].language == "el") FAROS_PAGE_EL else FAROS_PAGE_EN))) }
+        override fun openFaros() { packageManager.getLaunchIntentForPackage(FAROS)?.let { openSafely(it) } }
+        override fun uninstall() { openSafely(Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName"))) }
+    }
+
+    companion object {
+        const val FAROS = "com.polemarxos.faros"
+        const val FAROS_PAGE_EL = "https://polemarxos.github.io/app/faros/"
+        const val FAROS_PAGE_EN = "https://polemarxos.github.io/en/app/faros/"
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -84,19 +90,11 @@ class MainActivity : AppCompatActivity(), Actions {
 
     override fun onResume() {
         super.onResume()
-        now = System.currentTimeMillis()
-        status = Status(
-            language = AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore('-'),
-            version = BuildConfig.VERSION_NAME,
-        )
-        lifecycleScope.launch {
-            // New beaches need their weather points, so a changed list loads the weather again.
-            val changed = Repo.syncBeaches()
-            Repo.refreshWeather(force = changed)
-        }
-        // The start of the app already checked; later returns to the app check at most once an hour.
-        if (startChecked) autoCheckUpdate() else startChecked = true
+        // Recompose so the buttons follow whether Faros is installed now.
+        if (resumed++ > 0) recreate()
     }
+
+    private var resumed = 0
 
     private var startChecked = false
 

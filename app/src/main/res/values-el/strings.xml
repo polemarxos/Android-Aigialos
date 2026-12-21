@@ -100,4 +100,10 @@
         <item quantity="one">%d παραλία</item>
         <item quantity="other">%d παραλίες</item>
     </plurals>
+    <string name="retired_title">Ο Αιγιαλός έγινε μέρος του Φάρου</string>
+    <string name="retired_text">Όλες οι παραλίες με Γαλάζια Σημαία, τα μποφόρ, το κύμα και η πρόταση παραλίας υπάρχουν πλέον στον Φάρο, μαζί με εφημερεύοντα φαρμακεία, σεισμούς, φωτιές και καιρό. Ο Αιγιαλός δεν θα ενημερώνεται πια.</string>
+    <string name="retired_get_faros">Κατέβασε τον Φάρο</string>
+    <string name="retired_open_faros">Άνοιγμα Φάρου</string>
+    <string name="retired_after">Αφού εγκαταστήσετε τον Φάρο, μπορείτε να απεγκαταστήσετε τον Αιγιαλό.</string>
+    <string name="retired_uninstall">Απεγκατάσταση Αιγιαλού</string>
 </resources>

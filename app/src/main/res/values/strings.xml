@@ -100,4 +100,10 @@
         <item quantity="one">%d beach</item>
         <item quantity="other">%d beaches</item>
     </plurals>
+    <string name="retired_title">Aigialos is now part of Faros</string>
+    <string name="retired_text">All Blue Flag beaches, the Beaufort wind, the waves and the beach suggestion are now in Faros, together with on-duty pharmacies, earthquakes, fires and weather. Aigialos will no longer be updated.</string>
+    <string name="retired_get_faros">Get Faros</string>
+    <string name="retired_open_faros">Open Faros</string>
+    <string name="retired_after">Once Faros is installed, you can uninstall Aigialos.</string>
+    <string name="retired_uninstall">Uninstall Aigialos</string>
 </resources>

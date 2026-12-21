@@ -1,5 +1,9 @@
 # Changes
 
+## 1.3.0
+- Last version: Aigialos is now part of Φάρος (Faros). The app shows only a page that explains this, with buttons to get Faros (its page on polemarxos.github.io) or open it, and to uninstall Aigialos
+- No more update checks, location or weather requests
+
 ## 1.2.0
 - The app updates itself at every start: if there is a newer version it is downloaded at once and Android's install screen opens
 

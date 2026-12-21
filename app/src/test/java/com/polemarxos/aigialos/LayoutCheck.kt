@@ -45,6 +45,8 @@ class LayoutCheck {
             show("map") { AppScreen(Tab.MAP, {}, Demo.data, Demo.settings, Demo.status, Actions.None, Demo.now) }
             show("beach") { AppScreen(Tab.LIST, {}, Demo.data, Demo.settings, Demo.status, Actions.None, Demo.now, selected = beach) }
             show("beach-noweather") { AppScreen(Tab.LIST, {}, Demo.empty, Demo.settings, Demo.status, Actions.None, Demo.now, selected = beach) }
+            show("retired") { com.polemarxos.aigialos.ui.RetiredScreen(false, com.polemarxos.aigialos.ui.RetiredActions.None) }
+            show("retired-faros") { com.polemarxos.aigialos.ui.RetiredScreen(true, com.polemarxos.aigialos.ui.RetiredActions.None) }
             show("settings") { AppScreen(Tab.SETTINGS, {}, Demo.data, Demo.settings, Demo.status, Actions.None, Demo.now) }
         }
         UpdateUi.state = UpdateState.Available(Updater.Release("1.1.0", "## What's new\n- Something better", "", 0))
